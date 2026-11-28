@@ -117,7 +117,7 @@ if [ -f "$KERNEL_CONFIG" ]; then
   # CONFIG_VETH: dae 运行依赖 (其 OpenWrt 包 Depends kmod-veth);
   # 第三方源 24.10/6.6 内核编的 kmod 与我们 6.12 vermagic 不匹配装不上,
   # 直接内编是唯一可靠路径
-  for sym in CONFIG_DEBUG_INFO CONFIG_DEBUG_INFO_BTF CONFIG_NET_SCH_INGRESS CONFIG_NET_CLS_BPF CONFIG_BPF_SYSCALL CONFIG_CGROUP_BPF CONFIG_VETH; do
+  for sym in CONFIG_NET_SCH_INGRESS CONFIG_NET_CLS_BPF CONFIG_BPF_SYSCALL CONFIG_CGROUP_BPF CONFIG_VETH; do
     if grep -q "^# ${sym} is not set\$" "$KERNEL_CONFIG"; then
       sed -i "s/^# ${sym} is not set\$/${sym}=y/" "$KERNEL_CONFIG"
     elif ! grep -q "^${sym}=" "$KERNEL_CONFIG"; then
@@ -145,7 +145,7 @@ fi
 #     6144k 只是备用槽 HLOS_1 的尺寸; sysupgrade (emmc.sh) 按分区名
 #     HLOS 整分区写入, 上限即分区物理大小。
 # ============================================
-sed -i '/^define Device\/jdcloud_re-ss-01$/,/^endef$/ s/KERNEL_SIZE := 6144k/KERNEL_SIZE := 12288k/' target/linux/qualcommax/image/ipq60xx.mk
+sed -i '/^define Device\/jdcloud_re-ss-01$/,/^endef$/ s/KERNEL_SIZE := 6144k/KERNEL_SIZE := 6144k/' target/linux/qualcommax/image/ipq60xx.mk
 echo ">>> KERNEL_SIZE 已提至 12288k (HLOS 分区实测 12MiB)"
 
 # ============================================
