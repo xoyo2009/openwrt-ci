@@ -812,6 +812,7 @@ echo ">>> dnsmasq 缓存已提升 (cachesize=2048)"
 echo ">>> DIY 脚本执行完成"
 
 # ============================================
+exit 0  # 停用下方 daed / daed-board 预置块：上游 kenzok8 release 已 404，且精简固件不需要代理面板
 # 28. daed + luci-app-daede + daed-board 预置进固件
 #     解决刷机后 daed 要后装、/www/daed-board 被冲掉的痛点。
 #     不走 CONFIG_PACKAGE_daed：kmod-veth/kmod-sched-bpf 为内核内编，
