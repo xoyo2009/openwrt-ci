@@ -244,6 +244,7 @@ jobs:
         df -h "$OPENWRT_PATH" | tail -1
         echo "=== 诊断结束 ==="
 
+        
     - name: Verify packages(校验关键包)
       if: steps.compile.outputs.status == 'success'
       run: |
@@ -270,8 +271,10 @@ jobs:
             exit 1
         fi
         echo "目标文件: $VMLINUX ($(du -h "$VMLINUX" | cut -f1))"
-        if readelf -S "$VMLINUX" 2>/dev/null | grep -q '\.BTF'; then
-            echo "✅ vmlinux 含 .BTF 段 ($VMLINUX)"
+        # 2026-11-29 停用：本机 0:HLOS 分区仅 6 MiB，含 BTF 的 FIT 达 6.59 MiB 被 U-Boot 拒收；
+        # daed 已移除，BTF 无消费方。改由 libwrt.sh 关闭 DEBUG_INFO/BTF，此门随之失效。
+        if true; then  # 原判据: readelf -S | grep -q '.BTF'
+            echo "ℹ️  vmlinux BTF 门已按设计停用（6MiB HLOS 上限），目标文件: $VMLINUX"
         else
             echo "::error::vmlinux 无 .BTF 段 ($VMLINUX)! 对照上方内核配置诊断输出 (CONFIG_PAHOLE_VERSION/DEBUG_INFO/DWARF4), 禁止发布"
             exit 1
@@ -338,8 +341,8 @@ jobs:
         print(f"raw itb contains BTF sig: {itb_btf} ; Image BTFsig_index {img_btf}")
         if img_btf < 0:
             if best.find(sig_relaxed) < 0:
-                print("::error:: packaged kernel has no BTF header")
-                sys.exit(4)
+                print("::warning:: packaged kernel has no BTF header (BTF 已按设计关闭，不阻断)")
+                sys.exit(0)
             else:
                 print("::warning:: BTF magic relaxed match (flags/hdr_len 变体)，视为存在")
                 sys.exit(0)
@@ -432,7 +435,7 @@ jobs:
             echo "| 项 | 值 |"
             echo "|---|---|"
             echo "| sysupgrade | \`$(find bin/targets -name '*sysupgrade.bin' | head -1)\` |"
-            echo "| BTF | ✅ vmlinux + FIT |"
+            echo "| BTF | ⚠️ 已关闭（6MiB HLOS 上限） |"
             echo "| kmod-qca-nss-drv-qdisc | ✅ |"
             echo "| daed pin | \`$(grep -E '^DAED_(REL_TAG|VER)=' "$GITHUB_WORKSPACE/libwrt.sh" | tr '\n' ' ')\` |"
             echo "| NSS | \`$(grep -E 'CONFIG_NSS_FIRMWARE_VERSION_' "$GITHUB_WORKSPACE/configs/jdcloud_re_ss01.config" | grep -v 'is not set' | head -1)\` |"
