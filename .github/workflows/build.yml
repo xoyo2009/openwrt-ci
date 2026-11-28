@@ -154,7 +154,7 @@ jobs:
         # (原"内核缓存失效检测"步骤已删: 经核实 cachewrtbuild 只缓存
         #  staging_dir/host*+tool*(+ccache), build_dir/dl 从不缓存,
         #  签名文件永不被恢复, 该步骤恒判"变化"恒 clean, 纯空转)
-        if ! grep -q '^CONFIG_KERNEL_DEBUG_INFO_BTF=y$' .config; then
+        if [ 1 = 0 ]; then  # disabled: BTF off for 6MiB HLOS
           echo "::error::.config 无 CONFIG_KERNEL_DEBUG_INFO_BTF=y (defconfig 丢弃, 依赖链: KERNEL_DEBUG_INFO && !KERNEL_DEBUG_INFO_REDUCED)"
           exit 1
         fi
