@@ -11,7 +11,7 @@
 | 型号 | JDCloud RE-SS-01 (魔改亚瑟) |
 | CPU | Qualcomm IPQ6010 (4x A53 @1.8GHz) |
 | 内存 | 512GB DDR4 |
-| 存储 | 128GB eMMC |
+| 存储 | 64GB eMMC |
 | 内核 | 6.12 + NSS v12.5 硬件加速（12.x 无 802.11s mesh；需 mesh 回退 11.4） |
 
 ## 预装功能
