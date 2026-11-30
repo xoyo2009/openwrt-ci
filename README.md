@@ -106,3 +106,4 @@ done
 - [jerrykuku/luci-theme-argon](https://github.com/jerrykuku/luci-theme-argon)
 - [sirpdboy/luci-app-lucky](https://github.com/sirpdboy/luci-app-lucky)
 - [sbwml/luci-app-mosdns](https://github.com/sbwml/luci-app-mosdns)
+- [Bernardxu123/openwrt-ci](https://github.com/Bernardxu123/openwrt-ci/)
