@@ -1,4 +1,4 @@
-# OpenWrt 固件编译 - JDCloud RE-SS-01 魔改亚瑟
+# 本OpenWrt 固件基于Bernardxu123的openwrt-ci修改
 
 [![Build Status](https://github.com/Bernardxu123/openwrt-ci/actions/workflows/IPQ60XX-24.10-6.12-WIFI.yml/badge.svg)](https://github.com/Bernardxu123/openwrt-ci/actions)
 
@@ -10,7 +10,7 @@
 |------|------|
 | 型号 | JDCloud RE-SS-01 (魔改亚瑟) |
 | CPU | Qualcomm IPQ6010 (4x A53 @1.8GHz) |
-| 内存 | 1GB DDR4 |
+| 内存 | 512GB DDR4 |
 | 存储 | 128GB eMMC |
 | 内核 | 6.12 + NSS v12.5 硬件加速（12.x 无 802.11s mesh；需 mesh 回退 11.4） |
 
@@ -18,11 +18,7 @@
 
 | 类别 | 软件包 |
 |------|--------|
-| 代理 | OpenClash (Meta内核), Passwall (Xray/SingBox) |
-| DNS | MosDNS, dnsmasq-full |
-| 网络 | Lucky (DDNS/STUN/端口转发), UPnP |
-| 文件 | Samba4 (NAS文件共享), Filemanager, SFTP |
-| 系统 | TTYD 终端, Argon 主题 |
+| 系统 | Argon 主题 |
 
 ## NSS 硬件加速
 
